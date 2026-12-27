@@ -8,10 +8,10 @@ const { thumbSlug } = require('./slug');
 
 const ROOT = path.resolve(__dirname, '..');
 
-// 取檔案最後一次 git 提交日期（YYYY-MM-DD）作為更新時間
+// 取檔案最後一次 git 提交日期（YYYY-MM-DD）作為更新時間（說明裡寫了「不算更新」的提交不算，例如只把學生名字中間改成圈圈）
 function lastUpdated(relPath) {
   try {
-    const out = execFileSync('git', ['log', '-1', '--format=%cs', '--', relPath],
+    const out = execFileSync('git', ['log', '-1', '--format=%cs', '--invert-grep', '--grep=不算更新', '--', relPath],
       { cwd: ROOT, encoding: 'utf8' }).trim();
     return out || '';
   } catch (e) { return ''; }
